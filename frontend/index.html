@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Спецификации изделий</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/main.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-content">
+      <h1>Спецификации изделий</h1>
+      <nav aria-label="Разделы приложения">
+        <button type="button" data-page="specification" aria-current="page">Спецификация</button>
+        <button type="button" data-page="catalog">Справочник</button>
+        <button type="button" data-page="changes">Изменения</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="main" aria-busy="true">
+    <p id="status" class="notice" role="status">Загрузка данных…</p>
+
+    <section id="specification" aria-label="Спецификация">
+      <div class="card selectors">
+        <label class="field">Изделие<select id="product"></select></label>
+        <label class="field">Редакция<select id="version"></select></label>
+        <div class="actions">
+          <button type="button" id="new-version" class="primary">Новая редакция</button>
+          <button type="button" id="new-modification">Создать модификацию</button>
+          <button type="button" id="start-change">Сформировать изменение</button>
+          <button type="button" id="release-version">Выпустить редакцию</button>
+        </div>
+      </div>
+      <p id="no-version" class="notice" hidden>У изделия пока нет редакций.</p>
+
+      <div id="version-content" class="card" hidden>
+        <div class="section-heading">
+          <h2 id="version-title">Состав редакции</h2>
+          <span id="version-status" class="badge"></span>
+        </div>
+        <p id="version-note" class="muted" hidden></p>
+        <nav class="subnav" aria-label="Данные редакции">
+          <button type="button" data-view="positions" aria-current="true">Строки</button>
+          <button type="button" data-view="expanded">Весь состав</button>
+          <button type="button" data-view="summary">Сводные нормы</button>
+          <button type="button" data-view="documents">Документы</button>
+        </nav>
+        <section id="positions-view" aria-label="Строки редакции">
+          <div class="block-actions"><button type="button" id="add-position" class="primary">Добавить строку</button></div>
+          <div id="positions-table"></div>
+        </section>
+        <section id="calculation-view" aria-label="Расчёт" hidden>
+          <form id="calculation-form" class="block-actions flow">
+            <label class="field">Количество изделий<input id="amount" type="number" min="1" step="1" value="1" required></label>
+            <label class="field" id="class-filter-label">Класс ресурсов<select id="class-filter"></select></label>
+            <button class="primary" type="submit">Рассчитать</button>
+            <a class="button" id="report" download>Скачать отчёт</a>
+          </form>
+          <div id="calculation-table" aria-live="polite"></div>
+        </section>
+        <section id="documents-view" aria-label="Документы редакции" hidden>
+          <div class="block-actions"><button type="button" id="add-document" class="primary">Привязать документ</button></div>
+          <div id="documents-table"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="catalog" class="card" hidden>
+      <div class="section-heading">
+        <h2>Справочник изделий</h2>
+        <button type="button" id="add-product" class="primary">Добавить изделие</button>
+      </div>
+      <div id="catalog-table"></div>
+    </section>
+
+    <section id="changes" class="card" hidden>
+      <div class="section-heading"><h2>Журнал изменений</h2></div>
+      <div class="block-actions flow">
+        <label class="field">Изделие для изменения<select id="change-product" disabled></select></label>
+        <button type="button" id="create-change" class="primary" disabled>Сформировать изменение</button>
+      </div>
+      <div id="change-toolbar" class="block-actions flow" hidden>
+        <label class="field">Группа изменений<select id="change"></select></label>
+        <button type="button" id="release-change" class="primary">Выпустить группу</button>
+      </div>
+      <div id="change-detail"></div>
+    </section>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <h2 id="editor-title"></h2>
+      <div id="editor-fields" class="form-fields"></div>
+      <p id="editor-error" class="notice error" role="alert" hidden></p>
+      <div class="actions dialog-actions">
+        <button type="button" id="editor-cancel">Отмена</button>
+        <button type="submit" id="editor-save" class="primary">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
